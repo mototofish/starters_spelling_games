@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🌟 Cambridge Starters Spelling World</title>
+    <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@15.1.0/dist/twemoji.min.js" crossorigin="anonymous"></script>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -441,6 +442,18 @@
             animation: popEmoji 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
             filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
             min-height: 100px;
+        }
+        .word-image img {
+            width: 120px;
+            height: 120px;
+            display: block;
+            margin: 0 auto;
+        }
+        .topic-card .emoji img {
+            width: 64px;
+            height: 64px;
+            display: block;
+            margin: 0 auto 0.5rem;
         }
         @keyframes popEmoji {
             0% { transform: scale(0) rotate(-20deg); opacity: 0; }
@@ -1166,6 +1179,9 @@
 
             init() {
                 this.renderTopics();
+                if (window.twemoji) {
+                    setTimeout(() => twemoji.parse(document.getElementById('topic-grid'), { folder: 'svg', ext: '.svg', base: 'https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/' }), 100);
+                }
             }
 
             renderTopics() {
@@ -1192,7 +1208,7 @@
 
                     card.innerHTML = `
                         ${badgeHtml}
-                        <span class="emoji">${topic.icon}</span>
+                        <span class="emoji" data-emoji="true">${topic.icon}</span>
                         <h3>${topic.title}</h3>
                         <div class="word-count">${countText}</div>
                     `;
@@ -1455,7 +1471,11 @@
                 }
                 this.placedLetters = new Array(this.currentWord.word.length).fill(null);
 
-                document.getElementById('word-image').textContent = this.currentWord.emoji || '❓';
+                const imgEl = document.getElementById('word-image');
+                imgEl.textContent = this.currentWord.emoji || '❓';
+                if (window.twemoji) {
+                    twemoji.parse(imgEl, { folder: 'svg', ext: '.svg', base: 'https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/' });
+                }
                 document.getElementById('word-hint').textContent = this.isMistakesMode
                     ? (this.isRetryRound ? "🔄 Try again! Spell this word!" : "📝 Practice Mode — Spell this word!")
                     : (this.isRetryRound ? "🔄 Try again! Spell this word!" : "✨ Spell this word!");
