@@ -16,9 +16,7 @@
             --candy-orange: #FA709A;
             --candy-red: #FF6B6B;
         }
-
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
         body {
             font-family: 'Nunito', sans-serif;
             background: linear-gradient(180deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
@@ -26,7 +24,6 @@
             overflow-x: hidden;
             position: relative;
         }
-
         .bg-shape {
             position: fixed;
             border-radius: 50%;
@@ -39,7 +36,6 @@
             0%, 100% { transform: translateY(0) rotate(0deg); }
             50% { transform: translateY(-30px) rotate(180deg); }
         }
-
         .header {
             position: relative;
             z-index: 10;
@@ -60,7 +56,6 @@
             margin-top: 0.3rem;
             text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
         }
-
         .screen {
             display: none;
             position: relative;
@@ -75,8 +70,6 @@
             from { opacity: 0; transform: scale(0.85) translateY(20px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
         }
-
-        /* Topic Grid */
         .topic-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -100,6 +93,14 @@
             box-shadow: 0 16px 48px rgba(0,0,0,0.2);
             border-color: var(--candy-pink);
         }
+        .topic-card.mistakes {
+            background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+            border-color: var(--candy-red);
+        }
+        .topic-card.mistakes:hover {
+            border-color: #ff4757;
+            box-shadow: 0 16px 48px rgba(255,107,107,0.25);
+        }
         .topic-card .emoji {
             font-size: 4rem;
             margin-bottom: 0.5rem;
@@ -121,6 +122,24 @@
             color: #888;
             font-weight: 700;
         }
+        .topic-card .mistake-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: linear-gradient(135deg, var(--candy-red), #ff4757);
+            color: white;
+            min-width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 900;
+            box-shadow: 0 4px 12px rgba(255,107,107,0.4);
+            animation: bounce 1.5s infinite;
+            padding: 0 8px;
+        }
         .topic-card .play-badge {
             position: absolute;
             top: -10px;
@@ -137,12 +156,173 @@
             box-shadow: 0 4px 12px rgba(255,107,157,0.4);
             animation: bounce 1.5s infinite;
         }
+        .topic-card .resume-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: linear-gradient(135deg, var(--candy-yellow), #ff9800);
+            color: white;
+            min-width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 900;
+            box-shadow: 0 4px 12px rgba(249,212,35,0.4);
+            animation: bounce 1.5s infinite;
+            padding: 0 8px;
+        }
         @keyframes bounce {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-6px); }
         }
-
-        /* Game Header */
+        .mistakes-screen, .mistakes-detail-screen, .resume-screen {
+            background: #fff;
+            border-radius: 32px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            max-width: 640px;
+            margin: 0 auto;
+        }
+        .mistakes-screen h2, .mistakes-detail-screen h2, .resume-screen h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.6rem;
+            color: #333;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        .mistakes-screen .sub, .mistakes-detail-screen .sub, .resume-screen .sub {
+            text-align: center;
+            color: #888;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        .mistakes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .mistake-topic-card {
+            background: linear-gradient(135deg, #fff5f5, #ffe0e0);
+            border: 3px solid #ffd0d0;
+            border-radius: 20px;
+            padding: 1.2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .mistake-topic-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            border-color: var(--candy-red);
+            box-shadow: 0 8px 24px rgba(255,107,107,0.2);
+        }
+        .mistake-topic-card .emoji { font-size: 3rem; margin-bottom: 0.3rem; }
+        .mistake-topic-card h4 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+        .mistake-topic-card .count {
+            font-size: 0.85rem;
+            color: #888;
+            font-weight: 700;
+        }
+        .mistake-topic-card .practice-btn {
+            margin-top: 0.6rem;
+            background: linear-gradient(135deg, var(--candy-red), #ff4757);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 0.5rem 1.2rem;
+            font-family: 'Fredoka One', cursive;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255,107,107,0.3);
+        }
+        .mistake-topic-card .practice-btn:hover { transform: scale(1.05); }
+        .mistake-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.8rem 1rem;
+            background: #fff5f5;
+            border-radius: 16px;
+            margin-bottom: 0.6rem;
+            border: 2px solid #ffe0e0;
+            transition: all 0.2s;
+        }
+        .mistake-item:hover {
+            transform: translateX(4px);
+            border-color: var(--candy-red);
+        }
+        .mistake-item .left {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .mistake-item .emoji { font-size: 1.8rem; }
+        .mistake-item .word-text {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.2rem;
+            color: #333;
+        }
+        .mistake-item .wrong-count {
+            font-size: 0.75rem;
+            color: #888;
+            font-weight: 700;
+        }
+        .mistake-item .remove-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0.5;
+            transition: opacity 0.2s;
+        }
+        .mistake-item .remove-btn:hover { opacity: 1; transform: scale(1.2); }
+        .mistakes-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .empty-mistakes {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #aaa;
+        }
+        .empty-mistakes .big-emoji { font-size: 4rem; margin-bottom: 1rem; }
+        .empty-mistakes p { font-weight: 700; font-size: 1.1rem; }
+        .resume-stats {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .resume-stat { text-align: center; }
+        .resume-stat .num {
+            font-size: 2rem;
+            font-weight: 900;
+            font-family: 'Fredoka One', cursive;
+        }
+        .resume-stat .num.done { color: var(--candy-purple); }
+        .resume-stat .num.left { color: var(--candy-red); }
+        .resume-stat .num.score { color: var(--candy-green); }
+        .resume-stat .label {
+            font-size: 0.85rem;
+            color: #888;
+            font-weight: 700;
+        }
         .game-header {
             display: flex;
             justify-content: space-between;
@@ -168,7 +348,6 @@
             color: white;
             transform: scale(1.05);
         }
-
         .progress-pill {
             background: white;
             border-radius: 50px;
@@ -179,7 +358,6 @@
             font-size: 0.95rem;
             font-family: 'Nunito', sans-serif;
         }
-
         .timer-toggle {
             display: flex;
             align-items: center;
@@ -218,11 +396,7 @@
         .timer-toggle input:checked + .toggle-switch {
             background: linear-gradient(135deg, var(--candy-green), var(--candy-cyan));
         }
-        .timer-toggle input:checked + .toggle-switch::after {
-            left: 22px;
-        }
-
-        /* Timer bar */
+        .timer-toggle input:checked + .toggle-switch::after { left: 22px; }
         .timer-bar-wrap {
             width: 100%;
             height: 10px;
@@ -242,8 +416,6 @@
         .timer-bar.warning {
             background: linear-gradient(90deg, var(--candy-yellow), var(--candy-red));
         }
-
-        /* Game Card */
         .game-card {
             background: #fff;
             border-radius: 32px;
@@ -262,7 +434,6 @@
             height: 6px;
             background: linear-gradient(90deg, var(--candy-pink), var(--candy-purple), var(--candy-blue), var(--candy-cyan), var(--candy-green), var(--candy-yellow));
         }
-
         .word-image {
             font-size: 6rem;
             margin-bottom: 0.5rem;
@@ -282,8 +453,6 @@
             color: #888;
             margin-bottom: 1.5rem;
         }
-
-        /* Answer Slots - ALWAYS VISIBLE */
         .answer-slots {
             display: flex;
             justify-content: center;
@@ -352,8 +521,6 @@
             60% { transform: translateX(-6px); }
             80% { transform: translateX(6px); }
         }
-
-        /* Letter Tiles - ALWAYS VISIBLE */
         .letters-container {
             display: flex;
             justify-content: center;
@@ -405,8 +572,6 @@
             transform: scale(0.8);
             filter: grayscale(1);
         }
-
-        /* Buttons */
         .game-buttons {
             display: flex;
             gap: 1rem;
@@ -454,13 +619,19 @@
             color: var(--candy-purple);
             transform: translateY(-3px);
         }
+        .btn-danger {
+            background: linear-gradient(135deg, #ff7675, #d63031);
+            color: white;
+        }
+        .btn-danger:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 24px rgba(255,118,117,0.4);
+        }
         .btn:disabled {
             opacity: 0.5;
             cursor: not-allowed;
             transform: none !important;
         }
-
-        /* Feedback */
         .feedback {
             margin-top: 1.2rem;
             padding: 1rem;
@@ -490,8 +661,6 @@
             from { opacity: 0; transform: scale(0.5) translateY(-10px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
         }
-
-        /* Retry Banner */
         .retry-banner {
             background: linear-gradient(135deg, var(--candy-yellow), #ff9800);
             color: #5d3a00;
@@ -510,8 +679,6 @@
             from { transform: translateY(-30px) scale(0.9); opacity: 0; }
             to { transform: translateY(0) scale(1); opacity: 1; }
         }
-
-        /* Results */
         .results-card {
             background: #fff;
             border-radius: 32px;
@@ -588,8 +755,6 @@
             background: linear-gradient(135deg, #fff3e0, #ffe0b2);
             color: #e65100;
         }
-
-        /* Effects */
         .particle {
             position: fixed;
             pointer-events: none;
@@ -625,8 +790,6 @@
             0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
             100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
         }
-
-        /* Responsive */
         @media (max-width: 600px) {
             .header h1 { font-size: 1.6rem; }
             .word-image { font-size: 4.5rem; min-height: 80px; }
@@ -634,6 +797,9 @@
             .game-card { padding: 1.5rem 1rem; border-radius: 24px; }
             .topic-grid { grid-template-columns: 1fr; }
             .results-score { font-size: 2.5rem; }
+            .mistakes-screen, .mistakes-detail-screen, .resume-screen { padding: 1.5rem 1rem; }
+            .mistakes-grid { grid-template-columns: 1fr; }
+            .resume-stats { gap: 1rem; }
         }
     </style>
 </head>
@@ -648,9 +814,63 @@
         <p class="subtitle">Drag the letters to spell the word! ✨</p>
     </div>
 
-    <!-- Topic Selection -->
+    <!-- Topic Selection Screen -->
     <div id="screen-topics" class="screen active">
         <div class="topic-grid" id="topic-grid"></div>
+    </div>
+
+    <!-- Resume Screen -->
+    <div id="screen-resume" class="screen">
+        <div class="resume-screen" style="text-align:center;">
+            <div class="big-emoji" style="font-size:5rem; margin-bottom:1rem;">🎮</div>
+            <h2 id="resume-title">My Body</h2>
+            <p class="sub" id="resume-sub">You were halfway through this level!</p>
+            <div class="resume-stats">
+                <div class="resume-stat">
+                    <div class="num done" id="resume-done">5</div>
+                    <div class="label">Done ✅</div>
+                </div>
+                <div class="resume-stat">
+                    <div class="num left" id="resume-left">8</div>
+                    <div class="label">Left ⏳</div>
+                </div>
+                <div class="resume-stat">
+                    <div class="num score" id="resume-score">50</div>
+                    <div class="label">Score ⭐</div>
+                </div>
+            </div>
+            <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+                <button class="btn btn-primary" onclick="game.resumeTopic()">▶ Continue</button>
+                <button class="btn btn-secondary" onclick="game.restartTopic()">🔄 Start Over</button>
+                <button class="btn btn-secondary" onclick="game.cancelResume()">← Back</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mistakes By Topic Screen -->
+    <div id="screen-mistakes" class="screen">
+        <div class="mistakes-screen">
+            <h2>📝 My Mistakes</h2>
+            <p class="sub">Pick a topic to see words you need to practice</p>
+            <div id="mistakes-topic-grid"></div>
+            <div class="mistakes-actions" id="mistakes-actions">
+                <button class="btn btn-secondary" onclick="game.backToTopics()">← Back to Topics</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mistakes Detail Screen -->
+    <div id="screen-mistakes-detail" class="screen">
+        <div class="mistakes-detail-screen">
+            <h2 id="mistakes-detail-title">Topic Mistakes</h2>
+            <p class="sub">Words you got wrong in this topic</p>
+            <div id="mistakes-detail-list"></div>
+            <div class="mistakes-actions">
+                <button class="btn btn-primary" id="btn-practice-topic" onclick="game.practiceTopicMistakes()">▶ Practice These Words</button>
+                <button class="btn btn-secondary" onclick="game.showMistakes()">← Back to Topics</button>
+                <button class="btn btn-danger" onclick="game.clearTopicMistakes()">🗑️ Clear Topic</button>
+            </div>
+        </div>
     </div>
 
     <!-- Game Screen -->
@@ -702,17 +922,18 @@
             <div class="results-detail" id="results-detail"></div>
 
             <div class="word-list" id="correct-words-section" style="display:none;">
-                <h4>✅ Mastered on First Try</h4>
+                <h4>✅ Mastered</h4>
                 <div class="word-tags" id="correct-tags"></div>
             </div>
 
             <div class="word-list" id="retry-words-section" style="display:none;">
-                <h4>🔄 Needed More Practice</h4>
+                <h4>🔄 Still Learning</h4>
                 <div class="word-tags" id="retry-tags"></div>
             </div>
 
-            <div style="margin-top:2rem;">
+            <div style="margin-top:2rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
                 <button class="btn btn-primary" onclick="game.backToTopics()">🎮 Play Again</button>
+                <button class="btn btn-secondary" id="btn-mistakes" onclick="game.showMistakes()" style="display:none;">📝 Review Mistakes</button>
             </div>
         </div>
     </div>
@@ -836,6 +1057,90 @@
             }
         };
 
+        // ===================== STORAGE KEYS =====================
+        const MISTAKES_KEY = 'starters_spelling_mistakes_v2';
+        const PROGRESS_KEY = 'starters_spelling_progress_v2';
+
+        // ===================== PROGRESS STORAGE =====================
+        function loadProgress() {
+            try {
+                const raw = localStorage.getItem(PROGRESS_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+        function saveProgress(topicKey, data) {
+            const all = loadProgress();
+            all[topicKey] = data;
+            localStorage.setItem(PROGRESS_KEY, JSON.stringify(all));
+        }
+        function clearProgress(topicKey) {
+            const all = loadProgress();
+            delete all[topicKey];
+            localStorage.setItem(PROGRESS_KEY, JSON.stringify(all));
+        }
+        function hasProgress(topicKey) {
+            const all = loadProgress();
+            const p = all[topicKey];
+            return !!(p && p.currentIndex < p.words.length);
+        }
+        function getProgress(topicKey) {
+            return loadProgress()[topicKey] || null;
+        }
+
+        // ===================== MISTAKES STORAGE =====================
+        function loadMistakes() {
+            try {
+                const raw = localStorage.getItem(MISTAKES_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+        function saveMistakes(mistakes) {
+            localStorage.setItem(MISTAKES_KEY, JSON.stringify(mistakes));
+        }
+        function addMistake(wordObj, topicKey) {
+            const mistakes = loadMistakes();
+            if (!mistakes[topicKey]) mistakes[topicKey] = [];
+            const existing = mistakes[topicKey].find(m => m.word === wordObj.word);
+            if (existing) {
+                existing.wrongCount = (existing.wrongCount || 1) + 1;
+                existing.lastWrong = Date.now();
+            } else {
+                mistakes[topicKey].push({
+                    word: wordObj.word,
+                    emoji: wordObj.emoji,
+                    wrongCount: 1,
+                    lastWrong: Date.now()
+                });
+            }
+            saveMistakes(mistakes);
+        }
+        function removeMistake(word, topicKey) {
+            const mistakes = loadMistakes();
+            if (mistakes[topicKey]) {
+                mistakes[topicKey] = mistakes[topicKey].filter(m => m.word !== word);
+                if (mistakes[topicKey].length === 0) delete mistakes[topicKey];
+            }
+            saveMistakes(mistakes);
+        }
+        function clearTopicMistakes(topicKey) {
+            const mistakes = loadMistakes();
+            delete mistakes[topicKey];
+            saveMistakes(mistakes);
+        }
+        function clearAllMistakes() {
+            localStorage.removeItem(MISTAKES_KEY);
+        }
+        function getTotalMistakeCount() {
+            const mistakes = loadMistakes();
+            let count = 0;
+            for (const words of Object.values(mistakes)) count += words.length;
+            return count;
+        }
+
         // ===================== GAME ENGINE =====================
         class SpellingGame {
             constructor() {
@@ -854,6 +1159,9 @@
                 this.touchOffset = {x:0, y:0};
                 this.timerEnabled = true;
                 this.totalQuestions = 0;
+                this.isMistakesMode = false;
+                this.selectedMistakeTopic = null;
+                this.pendingTopicKey = null;
             }
 
             init() {
@@ -864,28 +1172,219 @@
                 const grid = document.getElementById('topic-grid');
                 if (!grid) return;
                 grid.innerHTML = '';
+                const allProgress = loadProgress();
+
+                // Regular topics
                 Object.entries(topicsData).forEach(([key, topic]) => {
+                    const saved = allProgress[key];
+                    const hasSaved = saved && saved.currentIndex < saved.words.length;
                     const card = document.createElement('div');
                     card.className = 'topic-card';
+
+                    let badgeHtml = '<div class="play-badge">▶</div>';
+                    let countText = `${topic.words.length} words to spell!`;
+
+                    if (hasSaved) {
+                        const pct = Math.round((saved.currentIndex / saved.words.length) * 100);
+                        badgeHtml = `<div class="resume-badge">${pct}%</div>`;
+                        countText = `${saved.currentIndex}/${saved.words.length} done · Click to resume`;
+                    }
+
                     card.innerHTML = `
-                        <div class="play-badge">▶</div>
+                        ${badgeHtml}
                         <span class="emoji">${topic.icon}</span>
                         <h3>${topic.title}</h3>
-                        <div class="word-count">${topic.words.length} words to spell!</div>
+                        <div class="word-count">${countText}</div>
                     `;
                     card.onclick = () => this.startTopic(key);
                     grid.appendChild(card);
                 });
+
+                // My Mistakes card
+                const totalMistakes = getTotalMistakeCount();
+                const mistakesCard = document.createElement('div');
+                mistakesCard.className = 'topic-card mistakes';
+                mistakesCard.innerHTML = `
+                    <div class="mistake-badge">${totalMistakes}</div>
+                    <span class="emoji">📝</span>
+                    <h3>My Mistakes</h3>
+                    <div class="word-count">${totalMistakes > 0 ? totalMistakes + ' word' + (totalMistakes > 1 ? 's' : '') + ' to practice' : 'No mistakes yet!'}</div>
+                `;
+                mistakesCard.onclick = () => this.showMistakes();
+                grid.appendChild(mistakesCard);
             }
 
             startTopic(topicKey) {
+                this.pendingTopicKey = topicKey;
+                this.isMistakesMode = false;
+                this.selectedMistakeTopic = null;
+
+                // Check for saved progress
+                const saved = getProgress(topicKey);
+                if (saved && saved.currentIndex < saved.words.length) {
+                    const topic = topicsData[topicKey];
+                    const done = saved.currentIndex;
+                    const left = saved.words.length - saved.currentIndex;
+
+                    document.getElementById('resume-title').textContent = `${topic.icon} ${topic.title}`;
+                    document.getElementById('resume-sub').textContent = `You were ${Math.round((done / saved.words.length) * 100)}% through this level!`;
+                    document.getElementById('resume-done').textContent = done;
+                    document.getElementById('resume-left').textContent = left;
+                    document.getElementById('resume-score').textContent = saved.score || 0;
+
+                    this.showScreen('screen-resume');
+                    return;
+                }
+
+                // No saved progress — start fresh
+                this._doStartTopic(topicKey, false);
+            }
+
+            _doStartTopic(topicKey, resume) {
                 this.currentTopic = topicKey;
                 const topic = topicsData[topicKey];
                 if (!topic || !topic.words || topic.words.length === 0) {
                     alert('Topic not found!');
                     return;
                 }
-                this.words = [...topic.words].sort(() => Math.random() - 0.5);
+
+                if (resume) {
+                    const saved = getProgress(topicKey);
+                    this.words = saved.words;
+                    this.currentIndex = saved.currentIndex;
+                    this.score = saved.score || 0;
+                    this.masteredWords = saved.masteredWords || [];
+                    this.failedWords = saved.failedWords || [];
+                } else {
+                    this.words = topic.words.map(w => ({...w, topic: topicKey})).sort(() => Math.random() - 0.5);
+                    this.currentIndex = 0;
+                    this.score = 0;
+                    this.failedWords = [];
+                    this.masteredWords = [];
+                }
+
+                this.isRetryRound = false;
+                this.totalQuestions = this.words.length;
+                this.timerEnabled = true;
+
+                this.showScreen('screen-game');
+                document.getElementById('retry-banner').classList.remove('show');
+                document.getElementById('timer-toggle').checked = true;
+                this.updateTimerUI();
+                this.updateScore();
+                this.updateProgressPill();
+                this.loadWord();
+            }
+
+            resumeTopic() {
+                if (this.pendingTopicKey) {
+                    this._doStartTopic(this.pendingTopicKey, true);
+                }
+            }
+
+            restartTopic() {
+                if (this.pendingTopicKey) {
+                    clearProgress(this.pendingTopicKey);
+                    this._doStartTopic(this.pendingTopicKey, false);
+                }
+            }
+
+            cancelResume() {
+                this.pendingTopicKey = null;
+                this.showScreen('screen-topics');
+            }
+
+            _saveProgress() {
+                if (!this.currentTopic || this.isMistakesMode) return;
+                saveProgress(this.currentTopic, {
+                    words: this.words,
+                    currentIndex: this.currentIndex,
+                    score: this.score,
+                    masteredWords: this.masteredWords,
+                    failedWords: this.failedWords,
+                    savedAt: Date.now()
+                });
+            }
+
+            showMistakes() {
+                const mistakes = loadMistakes();
+                const grid = document.getElementById('mistakes-topic-grid');
+                const actions = document.getElementById('mistakes-actions');
+                if (!grid) return;
+                grid.innerHTML = '';
+
+                const topicKeys = Object.keys(mistakes);
+                if (topicKeys.length === 0) {
+                    grid.innerHTML = `
+                        <div class="empty-mistakes" style="grid-column: 1 / -1;">
+                            <div class="big-emoji">🎉</div>
+                            <p>No mistakes yet! You're doing great!</p>
+                        </div>
+                    `;
+                    if (actions) actions.innerHTML = `<button class="btn btn-secondary" onclick="game.backToTopics()">← Back to Topics</button>`;
+                } else {
+                    topicKeys.forEach(topicKey => {
+                        const topic = topicsData[topicKey];
+                        const words = mistakes[topicKey];
+                        if (!topic || !words || words.length === 0) return;
+                        const card = document.createElement('div');
+                        card.className = 'mistake-topic-card';
+                        card.innerHTML = `
+                            <div class="emoji">${topic.icon}</div>
+                            <h4>${topic.title}</h4>
+                            <div class="count">${words.length} word${words.length > 1 ? 's' : ''} to practice</div>
+                            <button class="practice-btn" onclick="game.showMistakeDetail('${topicKey}')">👀 View Words</button>
+                        `;
+                        grid.appendChild(card);
+                    });
+                    if (actions) {
+                        actions.innerHTML = `
+                            <button class="btn btn-secondary" onclick="game.backToTopics()">← Back to Topics</button>
+                            <button class="btn btn-danger" onclick="game.clearAllMistakesPrompt()">🗑️ Clear All</button>
+                        `;
+                    }
+                }
+                this.showScreen('screen-mistakes');
+            }
+
+            showMistakeDetail(topicKey) {
+                this.selectedMistakeTopic = topicKey;
+                const mistakes = loadMistakes();
+                const words = mistakes[topicKey] || [];
+                const topic = topicsData[topicKey];
+
+                document.getElementById('mistakes-detail-title').textContent = `${topic ? topic.icon : '📝'} ${topic ? topic.title : 'Topic'} Mistakes`;
+                const listEl = document.getElementById('mistakes-detail-list');
+                listEl.innerHTML = '';
+                words.forEach(w => {
+                    const item = document.createElement('div');
+                    item.className = 'mistake-item';
+                    item.innerHTML = `
+                        <div class="left">
+                            <span class="emoji">${w.emoji || '❓'}</span>
+                            <div>
+                                <div class="word-text">${w.word}</div>
+                                <div class="wrong-count">Wrong ${w.wrongCount || 1} time${(w.wrongCount || 1) > 1 ? 's' : ''}</div>
+                            </div>
+                        </div>
+                        <button class="remove-btn" onclick="game.removeOneMistake('${w.word}', '${topicKey}')" title="I know this now!">❌</button>
+                    `;
+                    listEl.appendChild(item);
+                });
+                this.showScreen('screen-mistakes-detail');
+            }
+
+            practiceTopicMistakes() {
+                if (!this.selectedMistakeTopic) return;
+                const mistakes = loadMistakes();
+                const words = mistakes[this.selectedMistakeTopic];
+                if (!words || words.length === 0) {
+                    alert('No mistakes left in this topic!');
+                    return;
+                }
+                this.isMistakesMode = true;
+                this.currentTopic = this.selectedMistakeTopic;
+                this.words = words.map(m => ({word: m.word, emoji: m.emoji, topic: this.selectedMistakeTopic})).sort(() => Math.random() - 0.5);
                 this.currentIndex = 0;
                 this.score = 0;
                 this.failedWords = [];
@@ -895,16 +1394,30 @@
                 this.timerEnabled = true;
 
                 this.showScreen('screen-game');
-
-                const retryBanner = document.getElementById('retry-banner');
-                if (retryBanner) retryBanner.classList.remove('show');
-
-                const timerToggle = document.getElementById('timer-toggle');
-                if (timerToggle) timerToggle.checked = true;
+                document.getElementById('retry-banner').classList.remove('show');
+                document.getElementById('timer-toggle').checked = true;
                 this.updateTimerUI();
                 this.updateScore();
                 this.updateProgressPill();
                 this.loadWord();
+            }
+
+            removeOneMistake(word, topicKey) {
+                removeMistake(word, topicKey);
+                this.showMistakeDetail(topicKey);
+            }
+
+            clearTopicMistakes() {
+                if (!this.selectedMistakeTopic) return;
+                if (!confirm('Clear all mistakes for this topic?')) return;
+                clearTopicMistakes(this.selectedMistakeTopic);
+                this.showMistakes();
+            }
+
+            clearAllMistakesPrompt() {
+                if (!confirm('Are you sure you want to clear ALL mistakes?')) return;
+                clearAllMistakes();
+                this.showMistakes();
             }
 
             toggleTimer() {
@@ -922,9 +1435,7 @@
 
             updateTimerUI() {
                 const barWrap = document.getElementById('timer-bar-wrap');
-                if (barWrap) {
-                    barWrap.style.display = this.timerEnabled ? 'block' : 'none';
-                }
+                if (barWrap) barWrap.style.display = this.timerEnabled ? 'block' : 'none';
             }
 
             loadWord() {
@@ -936,40 +1447,28 @@
                     this.showResults();
                     return;
                 }
-
                 this.currentWord = this.words[this.currentIndex];
                 if (!this.currentWord || !this.currentWord.word) {
-                    console.error('Invalid word at index', this.currentIndex);
                     this.currentIndex++;
                     this.loadWord();
                     return;
                 }
+                this.placedLetters = new Array(this.currentWord.word.length).fill(null);
 
-                const wordLen = this.currentWord.word.length;
-                this.placedLetters = new Array(wordLen).fill(null);
-
-                const wordImage = document.getElementById('word-image');
-                const wordHint = document.getElementById('word-hint');
+                document.getElementById('word-image').textContent = this.currentWord.emoji || '❓';
+                document.getElementById('word-hint').textContent = this.isMistakesMode
+                    ? (this.isRetryRound ? "🔄 Try again! Spell this word!" : "📝 Practice Mode — Spell this word!")
+                    : (this.isRetryRound ? "🔄 Try again! Spell this word!" : "✨ Spell this word!");
                 const feedback = document.getElementById('feedback');
-
-                if (wordImage) wordImage.textContent = this.currentWord.emoji || '❓';
-                if (wordHint) wordHint.textContent = this.isRetryRound
-                    ? "🔄 Try again! Spell this word!"
-                    : "✨ Spell this word!";
-                if (feedback) {
-                    feedback.className = 'feedback';
-                    feedback.innerHTML = '';
-                }
+                feedback.className = 'feedback';
+                feedback.innerHTML = '';
 
                 this.renderSlots();
                 this.renderLetters();
-
-                if (this.timerEnabled) {
-                    this.startTimer();
-                } else {
+                if (this.timerEnabled) this.startTimer();
+                else {
                     clearInterval(this.timer);
-                    const bar = document.getElementById('timer-bar');
-                    if (bar) bar.style.width = '100%';
+                    document.getElementById('timer-bar').style.width = '100%';
                 }
                 this.updateProgressPill();
             }
@@ -980,13 +1479,9 @@
                 const currentNum = this.currentIndex + 1;
                 const totalNum = this.isRetryRound ? this.words.length : this.totalQuestions;
                 const remaining = totalNum - currentNum;
-
                 let text = `${currentNum} / ${totalNum}`;
-                if (remaining > 0) {
-                    text += `  ·  ${remaining} more to go! 🎯`;
-                } else if (currentNum === totalNum) {
-                    text += `  ·  Last one! 🎉`;
-                }
+                if (remaining > 0) text += `  ·  ${remaining} more to go! 🎯`;
+                else if (currentNum === totalNum) text += `  ·  Last one! 🎉`;
                 pill.textContent = text;
             }
 
@@ -999,23 +1494,15 @@
                     const slot = document.createElement('div');
                     slot.className = 'slot';
                     slot.dataset.index = i;
-                    slot.textContent = '';
                     slot.onclick = () => this.onSlotClick(i);
-
-                    slot.addEventListener('dragover', (e) => {
-                        e.preventDefault();
-                        slot.classList.add('drag-over');
-                    });
+                    slot.addEventListener('dragover', (e) => { e.preventDefault(); slot.classList.add('drag-over'); });
                     slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
                     slot.addEventListener('drop', (e) => {
                         e.preventDefault();
                         slot.classList.remove('drag-over');
-                        const letterIndex = parseInt(e.dataTransfer.getData('text/plain'));
-                        if (!isNaN(letterIndex)) {
-                            this.placeLetter(letterIndex, i);
-                        }
+                        const idx = parseInt(e.dataTransfer.getData('text/plain'));
+                        if (!isNaN(idx)) this.placeLetter(idx, i);
                     });
-
                     container.appendChild(slot);
                 }
             }
@@ -1026,26 +1513,21 @@
                 container.innerHTML = '';
                 const word = this.currentWord.word;
                 const letters = word.split('').map((char, idx) => ({char, idx}));
-
-                // Shuffle but NEVER allow the correct order
                 let shuffled = [...letters].sort(() => Math.random() - 0.5);
                 let attempts = 0;
                 while (shuffled.map(l => l.char).join('') === word && attempts < 100) {
                     shuffled = [...letters].sort(() => Math.random() - 0.5);
                     attempts++;
                 }
-                // Ultimate fallback: swap first two if still correct (e.g. all same letters)
                 if (shuffled.map(l => l.char).join('') === word && shuffled.length >= 2) {
                     [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
                 }
-
                 shuffled.forEach(({char, idx}) => {
                     const tile = document.createElement('div');
                     tile.className = 'letter-tile';
                     tile.textContent = char.toUpperCase();
                     tile.dataset.letterIndex = idx;
                     tile.draggable = true;
-
                     tile.addEventListener('dragstart', (e) => {
                         tile.classList.add('dragging');
                         e.dataTransfer.setData('text/plain', idx);
@@ -1054,7 +1536,6 @@
                     tile.addEventListener('touchstart', (e) => this.handleTouchStart(e, idx), {passive:false});
                     tile.addEventListener('touchmove', (e) => this.handleTouchMove(e), {passive:false});
                     tile.addEventListener('touchend', (e) => this.handleTouchEnd(e), {passive:false});
-
                     container.appendChild(tile);
                 });
             }
@@ -1064,10 +1545,7 @@
                 this.draggedElement = letterIndex;
                 const tile = e.currentTarget;
                 const rect = tile.getBoundingClientRect();
-                this.touchOffset = {
-                    x: touch.clientX - rect.left,
-                    y: touch.clientY - rect.top
-                };
+                this.touchOffset = { x: touch.clientX - rect.left, y: touch.clientY - rect.top };
                 tile.style.position = 'fixed';
                 tile.style.zIndex = '1000';
                 tile.style.width = rect.width + 'px';
@@ -1076,57 +1554,41 @@
                 this.moveTile(touch);
                 e.preventDefault();
             }
-
             handleTouchMove(e) {
                 if (this.draggedElement === null) return;
-                const touch = e.touches[0];
-                this.moveTile(touch);
+                this.moveTile(e.touches[0]);
                 e.preventDefault();
             }
-
             moveTile(touch) {
-                const tiles = document.querySelectorAll('.letter-tile');
-                tiles.forEach(t => {
+                document.querySelectorAll('.letter-tile').forEach(t => {
                     if (parseInt(t.dataset.letterIndex) === this.draggedElement && t.style.position === 'fixed') {
                         t.style.left = (touch.clientX - this.touchOffset.x) + 'px';
                         t.style.top = (touch.clientY - this.touchOffset.y) + 'px';
                     }
                 });
             }
-
             handleTouchEnd(e) {
                 if (this.draggedElement === null) return;
                 const touch = e.changedTouches[0];
-                const tiles = document.querySelectorAll('.letter-tile');
-                let targetTile = null;
-                tiles.forEach(t => {
-                    if (parseInt(t.dataset.letterIndex) === this.draggedElement) {
-                        targetTile = t;
-                    }
-                });
-
-                if (targetTile) {
-                    targetTile.style.position = '';
-                    targetTile.style.left = '';
-                    targetTile.style.top = '';
-                    targetTile.style.zIndex = '';
-                    targetTile.style.width = '';
-                    targetTile.style.height = '';
-                    targetTile.classList.remove('dragging');
-
-                    const slots = document.querySelectorAll('.slot');
+                const tile = Array.from(document.querySelectorAll('.letter-tile')).find(t => parseInt(t.dataset.letterIndex) === this.draggedElement);
+                if (tile) {
+                    tile.style.position = '';
+                    tile.style.left = '';
+                    tile.style.top = '';
+                    tile.style.zIndex = '';
+                    tile.style.width = '';
+                    tile.style.height = '';
+                    tile.classList.remove('dragging');
                     let dropped = false;
-                    slots.forEach(slot => {
+                    document.querySelectorAll('.slot').forEach(slot => {
                         const rect = slot.getBoundingClientRect();
                         if (!dropped && touch.clientX >= rect.left && touch.clientX <= rect.right &&
                             touch.clientY >= rect.top && touch.clientY <= rect.bottom) {
-                            const slotIndex = parseInt(slot.dataset.index);
-                            this.placeLetter(this.draggedElement, slotIndex);
+                            this.placeLetter(this.draggedElement, parseInt(slot.dataset.index));
                             dropped = true;
                         }
                     });
                 }
-
                 this.draggedElement = null;
                 e.preventDefault();
             }
@@ -1139,58 +1601,43 @@
                     this.updateLetterTiles();
                 }
             }
-
             placeLetter(letterIndex, slotIndex) {
                 if (!this.placedLetters || slotIndex < 0 || slotIndex >= this.placedLetters.length) return;
                 if (this.placedLetters[slotIndex] !== null) return;
-
                 const existingPos = this.placedLetters.indexOf(letterIndex);
-                if (existingPos !== -1) {
-                    this.placedLetters[existingPos] = null;
-                }
+                if (existingPos !== -1) this.placedLetters[existingPos] = null;
                 this.placedLetters[slotIndex] = letterIndex;
                 this.updateSlotContents();
                 this.updateLetterTiles();
             }
-
             updateSlotContents() {
                 const slots = document.querySelectorAll('.slot');
                 if (!this.currentWord) return;
                 const letters = this.currentWord.word.split('');
                 slots.forEach((slot, i) => {
-                    const letterIdx = this.placedLetters[i];
-                    if (letterIdx !== null && letterIdx !== undefined) {
-                        slot.textContent = letters[letterIdx].toUpperCase();
+                    const idx = this.placedLetters[i];
+                    if (idx !== null && idx !== undefined) {
+                        slot.textContent = letters[idx].toUpperCase();
                         slot.classList.add('filled');
                     } else {
                         slot.textContent = '';
-                        slot.classList.remove('filled');
-                        slot.classList.remove('correct');
-                        slot.classList.remove('wrong');
+                        slot.classList.remove('filled', 'correct', 'wrong');
                     }
                 });
             }
-
             updateLetterTiles() {
-                const tiles = document.querySelectorAll('.letter-tile');
-                const usedIndices = this.placedLetters.filter(x => x !== null && x !== undefined);
-                tiles.forEach(tile => {
+                const used = this.placedLetters.filter(x => x !== null && x !== undefined);
+                document.querySelectorAll('.letter-tile').forEach(tile => {
                     const idx = parseInt(tile.dataset.letterIndex);
-                    if (usedIndices.includes(idx)) {
-                        tile.classList.add('used');
-                    } else {
-                        tile.classList.remove('used');
-                    }
+                    tile.classList.toggle('used', used.includes(idx));
                 });
             }
-
             clearSlots() {
                 if (!this.currentWord) return;
                 this.placedLetters = new Array(this.currentWord.word.length).fill(null);
                 this.updateSlotContents();
                 this.updateLetterTiles();
-                const feedback = document.getElementById('feedback');
-                if (feedback) feedback.className = 'feedback';
+                document.getElementById('feedback').className = 'feedback';
             }
 
             startTimer() {
@@ -1200,32 +1647,23 @@
                 this.timer = setInterval(() => {
                     this.timeLeft--;
                     this.updateTimerDisplay();
-                    if (this.timeLeft <= 0) {
-                        this.handleTimeout();
-                    }
+                    if (this.timeLeft <= 0) this.handleTimeout();
                 }, 1000);
             }
-
             updateTimerDisplay() {
                 const bar = document.getElementById('timer-bar');
                 if (!bar) return;
-                const pct = (this.timeLeft / 30) * 100;
-                bar.style.width = pct + '%';
-                if (this.timeLeft <= 10) {
-                    bar.classList.add('warning');
-                } else {
-                    bar.classList.remove('warning');
-                }
+                bar.style.width = ((this.timeLeft / 30) * 100) + '%';
+                bar.classList.toggle('warning', this.timeLeft <= 10);
             }
-
             handleTimeout() {
                 clearInterval(this.timer);
                 this.showFeedback('timeout', `⏰ Time's up! The word was: ${this.currentWord.word.toUpperCase()}`);
                 this.failedWords.push(this.currentWord);
-                setTimeout(() => {
-                    this.currentIndex++;
-                    this.loadWord();
-                }, 2500);
+                addMistake(this.currentWord, this.currentWord.topic || this.currentTopic);
+                this.currentIndex++;
+                this._saveProgress();
+                setTimeout(() => { this.loadWord(); }, 2500);
             }
 
             submit() {
@@ -1234,47 +1672,34 @@
                     return;
                 }
                 clearInterval(this.timer);
-
                 const letters = this.currentWord.word.split('');
                 let answer = '';
-                this.placedLetters.forEach(idx => {
-                    answer += letters[idx];
-                });
-
+                this.placedLetters.forEach(idx => { answer += letters[idx]; });
                 const slots = document.querySelectorAll('.slot');
+
                 if (answer.toLowerCase() === this.currentWord.word.toLowerCase()) {
                     const points = this.isRetryRound ? 5 : 10;
                     this.score += points;
                     this.updateScore();
-
-                    if (!this.isRetryRound) {
-                        this.masteredWords.push(this.currentWord);
-                    } else {
-                        const alreadyMastered = this.masteredWords.find(w => w.word === this.currentWord.word);
-                        if (!alreadyMastered) {
-                            this.masteredWords.push(this.currentWord);
-                        }
-                    }
-
+                    if (!this.isRetryRound) this.masteredWords.push(this.currentWord);
+                    else if (!this.masteredWords.find(w => w.word === this.currentWord.word)) this.masteredWords.push(this.currentWord);
+                    if (this.isMistakesMode) removeMistake(this.currentWord.word, this.currentWord.topic || this.currentTopic);
                     slots.forEach(s => s.classList.add('correct'));
                     this.showFeedback('correct', `🎉 Correct! +${points} points!`);
                     this.spawnStarBurst();
                     this.spawnParticles();
-                    if (!this.isRetryRound && this.masteredWords.length % 3 === 0) {
-                        this.spawnConfetti();
-                    }
-                    setTimeout(() => {
-                        this.currentIndex++;
-                        this.loadWord();
-                    }, 1500);
+                    if (!this.isRetryRound && this.masteredWords.length % 3 === 0) this.spawnConfetti();
+                    this.currentIndex++;
+                    this._saveProgress();
+                    setTimeout(() => { this.loadWord(); }, 1500);
                 } else {
                     slots.forEach(s => s.classList.add('wrong'));
                     this.showFeedback('wrong', `❌ Not quite! The word was: ${this.currentWord.word.toUpperCase()}`);
                     this.failedWords.push(this.currentWord);
-                    setTimeout(() => {
-                        this.currentIndex++;
-                        this.loadWord();
-                    }, 2500);
+                    addMistake(this.currentWord, this.currentWord.topic || this.currentTopic);
+                    this.currentIndex++;
+                    this._saveProgress();
+                    setTimeout(() => { this.loadWord(); }, 2500);
                 }
             }
 
@@ -1284,20 +1709,17 @@
                 fb.textContent = message;
                 fb.className = 'feedback show ' + type;
             }
-
             startRetryRound() {
                 this.isRetryRound = true;
                 this.words = [...this.failedWords];
                 this.failedWords = [];
                 this.currentIndex = 0;
-                const banner = document.getElementById('retry-banner');
-                if (banner) banner.classList.add('show');
+                document.getElementById('retry-banner').classList.add('show');
                 this.loadWord();
             }
-
             updateScore() {
-                const scoreEl = document.getElementById('score');
-                if (scoreEl) scoreEl.textContent = this.score;
+                const el = document.getElementById('score');
+                if (el) el.textContent = this.score;
             }
 
             spawnParticles() {
@@ -1319,7 +1741,6 @@
                     setTimeout(() => p.remove(), 1000);
                 }
             }
-
             spawnStarBurst() {
                 const stars = ['⭐', '✨', '🌟', '💫', '🎊', '🎉'];
                 for (let i = 0; i < 12; i++) {
@@ -1340,7 +1761,6 @@
                     setTimeout(() => s.remove(), 1000);
                 }
             }
-
             spawnConfetti() {
                 const colors = ['#FF6B9D', '#C445F5', '#4FACFE', '#00F2FE', '#43E97B', '#F9D423', '#FA709A'];
                 for (let i = 0; i < 40; i++) {
@@ -1357,50 +1777,33 @@
             }
 
             showResults() {
+                if (this.currentTopic && !this.isMistakesMode) clearProgress(this.currentTopic);
                 this.showScreen('screen-results');
-                const totalWords = this.totalQuestions;
+                const totalWords = this.isMistakesMode ? this.totalQuestions : (topicsData[this.currentTopic] ? topicsData[this.currentTopic].words.length : this.totalQuestions);
                 const mastered = this.masteredWords.length;
                 const accuracy = totalWords > 0 ? Math.round((mastered / totalWords) * 100) : 0;
 
-                const scoreEl = document.getElementById('results-score');
-                if (scoreEl) scoreEl.textContent = this.score;
-
+                document.getElementById('results-score').textContent = this.score;
                 let title, trophy, detail;
-                if (accuracy === 100) {
-                    title = "Perfect Score! 🎊";
-                    trophy = "🏆";
-                    detail = `Amazing! You spelled all ${totalWords} words correctly on your first try!`;
-                    this.spawnConfetti();
-                } else if (accuracy >= 80) {
-                    title = "Super Star! 🌟";
-                    trophy = "🌟";
-                    detail = `You mastered ${mastered} out of ${totalWords} words! Great job!`;
-                } else if (accuracy >= 50) {
-                    title = "Good Try! 👍";
-                    trophy = "👍";
-                    detail = `You got ${mastered} out of ${totalWords} words. Keep practicing!`;
-                } else {
-                    title = "Keep Going! 💪";
-                    trophy = "💪";
-                    detail = `You got ${mastered} out of ${totalWords} words. Try the topic again!`;
-                }
+                if (accuracy === 100) { title = "Perfect Score! 🎊"; trophy = "🏆"; detail = `Amazing! You spelled all ${totalWords} words correctly!`; this.spawnConfetti(); }
+                else if (accuracy >= 80) { title = "Super Star! 🌟"; trophy = "🌟"; detail = `You mastered ${mastered} out of ${totalWords} words!`; }
+                else if (accuracy >= 50) { title = "Good Try! 👍"; trophy = "👍"; detail = `You got ${mastered} out of ${totalWords} words. Keep practicing!`; }
+                else { title = "Keep Going! 💪"; trophy = "💪"; detail = `You got ${mastered} out of ${totalWords} words. Try again!`; }
 
-                const titleEl = document.getElementById('results-title');
-                const trophyEl = document.getElementById('trophy');
-                const detailEl = document.getElementById('results-detail');
-                if (titleEl) titleEl.textContent = title;
-                if (trophyEl) trophyEl.textContent = trophy;
-                if (detailEl) detailEl.textContent = detail;
+                document.getElementById('results-title').textContent = title;
+                document.getElementById('trophy').textContent = trophy;
+                document.getElementById('results-detail').textContent = detail;
 
                 const correctSection = document.getElementById('correct-words-section');
                 const correctTags = document.getElementById('correct-tags');
                 const retrySection = document.getElementById('retry-words-section');
                 const retryTags = document.getElementById('retry-tags');
+                const btnMistakes = document.getElementById('btn-mistakes');
 
-                if (correctTags) correctTags.innerHTML = '';
-                if (retryTags) retryTags.innerHTML = '';
+                correctTags.innerHTML = '';
+                retryTags.innerHTML = '';
 
-                if (this.masteredWords.length > 0 && correctSection && correctTags) {
+                if (this.masteredWords.length > 0) {
                     correctSection.style.display = 'block';
                     this.masteredWords.forEach(w => {
                         const tag = document.createElement('span');
@@ -1408,26 +1811,23 @@
                         tag.textContent = `${w.emoji || '❓'} ${w.word}`;
                         correctTags.appendChild(tag);
                     });
-                } else if (correctSection) {
-                    correctSection.style.display = 'none';
-                }
+                } else correctSection.style.display = 'none';
 
-                const allWords = topicsData[this.currentTopic] ? topicsData[this.currentTopic].words : [];
-                const missed = allWords.filter(
-                    w => !this.masteredWords.find(m => m.word === w.word)
-                );
+                const sessionMissed = this.isMistakesMode
+                    ? this.words.filter(w => !this.masteredWords.find(m => m.word === w.word))
+                    : (topicsData[this.currentTopic] ? topicsData[this.currentTopic].words.filter(w => !this.masteredWords.find(m => m.word === w.word)) : []);
 
-                if (missed.length > 0 && retrySection && retryTags) {
+                if (sessionMissed.length > 0) {
                     retrySection.style.display = 'block';
-                    missed.forEach(w => {
+                    sessionMissed.forEach(w => {
                         const tag = document.createElement('span');
                         tag.className = 'word-tag retry';
                         tag.textContent = `${w.emoji || '❓'} ${w.word}`;
                         retryTags.appendChild(tag);
                     });
-                } else if (retrySection) {
-                    retrySection.style.display = 'none';
-                }
+                } else retrySection.style.display = 'none';
+
+                btnMistakes.style.display = getTotalMistakeCount() > 0 ? 'inline-block' : 'none';
             }
 
             showScreen(id) {
@@ -1435,24 +1835,21 @@
                 const target = document.getElementById(id);
                 if (target) target.classList.add('active');
             }
-
             backToTopics() {
                 this.showScreen('screen-topics');
+                this.renderTopics();
             }
-
             quit() {
                 clearInterval(this.timer);
+                this._saveProgress();
                 this.showScreen('screen-topics');
+                this.renderTopics();
             }
         }
 
-        // Initialize when DOM is ready
         let game;
         if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', () => {
-                game = new SpellingGame();
-                game.init();
-            });
+            document.addEventListener('DOMContentLoaded', () => { game = new SpellingGame(); game.init(); });
         } else {
             game = new SpellingGame();
             game.init();
